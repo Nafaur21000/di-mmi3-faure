@@ -1,0 +1,16 @@
+{
+  "command": "dev",
+  "root": "/Users/JackieChan/di-mmi3-faure",
+  "configFile": null,
+  "mode": "development",
+  "pid": 5761,
+  "startTime": "darwin:Tue Dec  1 08:36:47 2026",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": [
+      "http://10.170.97.70:5173/"
+    ]
+  }
+}
