@@ -1,0 +1,49 @@
+html, body {
+    margin: 0;
+    height: 100%;
+    background: #0d0e11;
+    color: #e8e8ee;
+    font-family: system-ui, sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  #scene {
+    width: 90vmin;
+    height: 90vmin;
+  }
+  
+  /* les murs de la pièce */
+  .mur { fill: none; stroke: #5a5d66; stroke-width: 3; }
+  .palier { fill: #4a4d55; }
+  
+  /* un escalier au repos : gris pierre */
+  .escalier polygon {
+    fill: #8e9099;
+    stroke: #c9cbd2;
+    stroke-width: 1.5;
+    transition: fill .25s, filter .25s;
+  }
+  .personnage { stroke: #dadce2; stroke-width: 3; stroke-linecap: round; fill: none; }
+  .personnage circle { fill: #dadce2; stroke: none; }
+  
+  /* l'escalier qui est "dans le bon sens" s'allume dans sa couleur */
+  .escalier.actif polygon {
+    fill: var(--couleur);
+    stroke: #fff;
+    filter: drop-shadow(0 0 10px var(--couleur));
+  }
+  .escalier.actif .personnage { stroke: #fff; }
+  .escalier.actif .personnage circle { fill: #fff; }
+  
+  #gravite {
+    position: fixed;
+    bottom: 20px;
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: .05em;
+  }

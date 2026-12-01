@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <title>Vidéoprojecteur</title>
-  <link rel="stylesheet" href="/src/style/projection.css" /></head>
 </head>
 <body>
-  <h1>Vidéoprojecteur</h1>
-  <div id="carre"></div>
+  <!-- La pièce : le JS dessine les escaliers à l'intérieur -->
+  <svg id="scene" viewBox="-200 -200 400 400">
+    <g id="piece"></g>
+  </svg>
+
+  <p id="gravite">Gravité : —</p>
 
   <script type="module" src="/src/projection.js"></script>
 </body>
