@@ -1,4 +1,5 @@
-import './projection.css'
+import './style/projection.css'
+
 
 const canal = new BroadcastChannel('mon-canal')
 const piece = document.querySelector('#piece')
