@@ -9,8 +9,13 @@ const PAGES = {
 
 // Côté tactile : on prévient le VP, puis on change de page
 export function allerVers(nom) {
-  envoyer({ type: 'page', page: nom })
-  setTimeout(() => { location.href = PAGES[nom].tactile }, 150) // le temps que le message parte
+  try {
+    envoyer({ type: 'page', page: nom })
+  } catch (erreur) {
+    console.warn('Le VP n’a pas pu être prévenu :', erreur)
+  }
+  // on change de page QUOI QU'IL ARRIVE
+  setTimeout(() => { location.href = PAGES[nom].tactile }, 150)
 }
 
 // Côté projection : quand la table change de page, le VP suit
