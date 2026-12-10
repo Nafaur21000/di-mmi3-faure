@@ -5,46 +5,26 @@ body {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    /* papier ancien avec un léger vignettage */
     background: radial-gradient(ellipse at center, #efe9dc 55%, #d8ccb4 100%);
     font-family: Georgia, serif;
   }
+  #scene { width: 92vmin; height: 92vmin; filter: drop-shadow(0 1.5vmin 3vmin rgba(60, 45, 25, .35)); }
   
-  #scene {
-    width: 92vmin;
-    height: 92vmin;
-    filter: drop-shadow(0 1.5vmin 3vmin rgba(60, 45, 25, .35));
-  }
-  
-  /* ---------- médaillon */
+  /* médaillon */
   .medaillon { fill: url(#hachures-fond); }
   .filet-epais { fill: none; stroke: #2b2621; stroke-width: 6; }
   .filet-fin { fill: none; stroke: #2b2621; stroke-width: 1.2; }
-  .rosace { fill: url(#hachures); stroke: #2b2621; stroke-width: 2; }
-  .rosace-coeur { fill: #2b2621; }
   
-  /* ---------- arches */
-  .encadrement { fill: #e3dac8; stroke: #2b2621; stroke-width: 2; }
-  .porte { fill: url(#hachures-sombres); stroke: #2b2621; stroke-width: 1.5; }
+  /* escaliers et paliers */
+  .corps { fill: url(#hachures-sombres); stroke: #2b2621; stroke-width: 1.6; stroke-linejoin: round; }
+  .marche { stroke: var(--couleur); stroke-width: 4; stroke-linecap: round; }
+  .balustre { stroke: #2b2621; stroke-width: 1.5; }
+  .rampe { fill: none; stroke: #2b2621; stroke-width: 2.2; stroke-linejoin: round; }
+  .arche { fill: url(#hachures); stroke: #2b2621; stroke-width: 1.6; }
   
-  /* ---------- escaliers : la couleur de chaque gravité, comme de l'aquarelle */
-  .marche { fill: var(--couleur); stroke: #2b2621; stroke-width: 1.2; }
-  .contremarche { fill: url(#hachures); stroke: #2b2621; stroke-width: 1.2; }
-  .flanc { fill: url(#hachures-sombres); stroke: #2b2621; stroke-width: 1.6; }
-  .balustre { stroke: #2b2621; stroke-width: 1.6; }
-  .rampe { fill: none; stroke: #2b2621; stroke-width: 2.4; stroke-linejoin: round; }
-  
-  /* ---------- personnages */
+  /* personnages */
   .membre { stroke: #2b2621; stroke-width: 2.3; stroke-linecap: round; }
   .tunique { fill: #f3eee2; stroke: #2b2621; stroke-width: 1.4; }
   .tete { fill: #2b2621; }
   
-  /* ---------- cartel */
-  #cartel {
-    position: fixed;
-    bottom: 3vmin;
-    left: 4vmin;
-    margin: 0;
-    color: #6f675b;
-    font-size: 2.2vmin;
-  }
+  #cartel { position: fixed; bottom: 3vmin; left: 4vmin; margin: 0; color: #6f675b; font-size: 2.2vmin; }

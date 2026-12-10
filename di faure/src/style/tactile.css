@@ -1,0 +1,56 @@
+/* Style commun à toutes les pages tactiles : papier et encre, comme la gravure */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5vmin;
+  background: radial-gradient(ellipse at center, #efe9dc 55%, #d8ccb4 100%);
+  color: #2b2621;
+  font-family: Georgia, serif;
+  touch-action: none;       /* on garde les doigts pour nous */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+h1 { margin: 0; font-weight: 400; font-style: italic; font-size: 8vmin; }
+
+/* ---------- gros boutons ronds */
+.choix { display: flex; gap: 8vmin; }
+.gros-bouton {
+  width: 32vmin; height: 32vmin;
+  border-radius: 50%;
+  border: 3px solid #2b2621;
+  background: #f6f2e8;
+  color: #2b2621;
+  font: italic 4vmin Georgia, serif;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1vmin;
+  box-shadow: 0 1vmin 0 #2b2621;
+  cursor: pointer;
+}
+.gros-bouton svg { width: 45%; fill: #2b2621; }
+.gros-bouton:active { transform: translateY(1vmin); box-shadow: none; }
+#enfant, .gros-bouton.enfant { background: #f2b632; }
+.gros-bouton.enfant { width: 45vmin; height: 45vmin; font-size: 7vmin; font-style: normal; font-weight: bold; }
+
+/* ---------- bouton retour à l'accueil */
+.retour {
+  position: fixed; top: 3vmin; left: 3vmin;
+  width: 10vmin; height: 10vmin;
+  border-radius: 50%;
+  border: 2px solid #2b2621;
+  background: #f6f2e8;
+  font-size: 5vmin; line-height: 1;
+  color: #2b2621;
+  cursor: pointer;
+}
+
+/* ---------- la roue (adulte) */
+#roue { width: min(80vmin, 640px); height: auto; }
+.roue-bord { fill: #2b2621; }
+.roue-fond { fill: #e3dac8; }
+.rayon { stroke: #2b2621; stroke-width: 10; stroke-linecap: round; }
+.repere { fill: #f6f2e8; stroke: #2b2621; stroke-width: 2; }
+.moyeu { fill: #f6f2e8; stroke: #2b2621; stroke-width: 3; }

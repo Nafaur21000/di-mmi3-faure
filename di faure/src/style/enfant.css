@@ -1,0 +1,10 @@
+html, body { margin: 0; height: 100%; }
+body {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #f2b632;
+  color: #2b2621; font-family: Georgia, serif; font-weight: bold;
+}
+#texte { margin: 0; font-size: 14vmin; }
+#compteur { margin: 2vmin 0 0; font-size: 5vmin; font-weight: normal; font-style: italic; }
+.rebond { animation: rebond .35s; }
+@keyframes rebond { 40% { transform: scale(1.25) rotate(-4deg); } }

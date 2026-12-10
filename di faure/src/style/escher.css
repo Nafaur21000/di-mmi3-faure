@@ -1,0 +1,32 @@
+/* Version adulte : une gravure à l'encre, en noir et blanc, comme Escher */
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, #efe9dc 55%, #d8ccb4 100%);
+  font-family: Georgia, serif;
+}
+#scene { width: 92vmin; height: 92vmin; filter: drop-shadow(0 1.5vmin 3vmin rgba(60, 45, 25, .35)); }
+
+/* médaillon */
+.medaillon { fill: url(#pierre); }
+.filet-epais { fill: none; stroke: #2b2621; stroke-width: 6; }
+.filet-fin { fill: none; stroke: #2b2621; stroke-width: 1.2; }
+
+/* architecture */
+.dessus { fill: #f4efe4; stroke: #2b2621; stroke-width: 1.1; stroke-linejoin: round; }
+.contremarche { fill: url(#hachures); stroke: #2b2621; stroke-width: 1.1; stroke-linejoin: round; }
+.flanc { fill: url(#hachures-sombres); stroke: #2b2621; stroke-width: 1.5; stroke-linejoin: round; }
+.balustre { stroke: #2b2621; stroke-width: 1.4; }
+.rampe { fill: none; stroke: #2b2621; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.mur { fill: url(#hachures); stroke: #2b2621; stroke-width: 1.4; }
+.porte { fill: url(#hachures-sombres); stroke: #2b2621; stroke-width: 1.4; }
+.ciel { fill: #f6f2e8; stroke: #2b2621; stroke-width: 1.4; }
+.tronc { stroke: #2b2621; stroke-width: 2.5; }
+.arbre { fill: url(#feuillage); stroke: #2b2621; stroke-width: 1.2; }
+
+/* personnages */
+.membre { stroke: #1d1a16; stroke-width: 2.3; stroke-linecap: round; }
+.tunique { fill: #f4efe4; stroke: #1d1a16; stroke-width: 1.4; }
+.tete { fill: #1d1a16; }
+
+#cartel { position: fixed; bottom: 3vmin; left: 4vmin; margin: 0; color: #6f675b; font-size: 2.2vmin; }

@@ -3,11 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  <title>Tactile</title>
-  <link rel="stylesheet" href="/src/style/style.css" />
+  <title>Accueil · tactile</title>
+  <link rel="stylesheet" href="/src/style/tactile.css" />
 </head>
-<body>
-  <div id="cercle"></div>
+<body class="accueil">
+  <h1>Relativité</h1>
+
+  <div class="choix">
+    <button id="adulte" class="gros-bouton">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="24" r="11"/><path d="M38,40 h24 l4,32 h-32 z"/><rect x="40" y="70" width="7" height="22" rx="3"/><rect x="53" y="70" width="7" height="22" rx="3"/></svg>
+      Découvrir
+    </button>
+    <button id="enfant" class="gros-bouton">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="36" r="12"/><path d="M40,52 h20 l3,22 h-26 z"/><rect x="41" y="72" width="7" height="16" rx="3"/><rect x="52" y="72" width="7" height="16" rx="3"/></svg>
+      Jouer
+    </button>
+  </div>
 
   <script type="module" src="/src/tactile.js"></script>
 </body>

@@ -1,7 +1,3 @@
-import { ecouter } from './canal.js'
+import { suivreLaTable } from './navigation.js'
 
-const monde = document.querySelector('#monde')
-
-ecouter((angle) => {
-  monde.setAttribute('transform', `rotate(${angle})`)
-})
+suivreLaTable()

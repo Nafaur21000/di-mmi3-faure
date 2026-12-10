@@ -1,0 +1,10 @@
+html, body { margin: 0; height: 100%; }
+body {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, #efe9dc 55%, #d8ccb4 100%);
+  color: #2b2621; font-family: Georgia, serif; text-align: center;
+}
+h1 { margin: 0; font-size: 16vmin; font-weight: 400; font-style: italic; letter-spacing: .02em; }
+.surtitre { margin: 0; font-size: 3vmin; letter-spacing: .3em; text-transform: uppercase; color: #6f675b; }
+.invite { margin: 4vmin 0 0; font-size: 3.5vmin; animation: respire 2.5s ease-in-out infinite; }
+@keyframes respire { 50% { opacity: .35; } }
