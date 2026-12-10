@@ -6,38 +6,11 @@
   <link rel="stylesheet" href="/src/style/escher.css" />
 </head>
 <body>
-  <svg id="scene" viewBox="-210 -210 420 420">
-    <defs>
-      <!-- hachures façon gravure -->
-      <pattern id="hachures" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <rect width="3.5" height="3.5" fill="#cfc6b4" />
-        <line x1="0" y1="0" x2="0" y2="3.5" stroke="#2b2621" stroke-width="1" />
-      </pattern>
-      <pattern id="hachures-sombres" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
-        <rect width="2.6" height="2.6" fill="#7d7466" />
-        <line x1="0" y1="0" x2="0" y2="2.6" stroke="#1d1a16" stroke-width="1.2" />
-      </pattern>
-      <pattern id="pierre" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
-        <rect width="8" height="8" fill="#ebe4d5" />
-        <line x1="0" y1="0" x2="0" y2="8" stroke="#c5baa4" stroke-width=".9" />
-      </pattern>
-      <pattern id="feuillage" width="5" height="5" patternUnits="userSpaceOnUse">
-        <rect width="5" height="5" fill="#ddd5c4" />
-        <circle cx="2.5" cy="2.5" r="1.2" fill="#2b2621" />
-      </pattern>
-      <clipPath id="dans-le-cercle"><circle r="187" /></clipPath>
-    </defs>
+  <div id="oeuvre">
+    <img src="/relativite.jpg" alt="Relativité, M.C. Escher" />
+  </div>
 
-    <g id="monde">
-      <circle r="190" class="medaillon" />
-      <!-- le JS dessine le bâtiment ici -->
-      <g id="batiment" clip-path="url(#dans-le-cercle)"></g>
-      <circle r="190" class="filet-epais" />
-      <circle r="181" class="filet-fin" />
-    </g>
-  </svg>
-
-  <p id="cartel">d'après M.C. Escher · <i>Relativité</i> · 1953</p>
+  <p id="cartel">M.C. Escher · <i>Relativité</i> · lithographie, 1953</p>
 
   <script type="module" src="/src/projectionA.js"></script>
 </body>

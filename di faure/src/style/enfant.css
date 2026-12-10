@@ -1,10 +1,110 @@
-html, body { margin: 0; height: 100%; }
-body {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: #f2b632;
-  color: #2b2621; font-family: Georgia, serif; font-weight: bold;
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { background: #efe7d6; color: #2b2621; font-family: Georgia, serif; }
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; }
+
+/* ---------- le château, façon gravure */
+.corps { fill: url(#hachures-sombres); stroke: #2b2621; stroke-width: 2; stroke-linejoin: round; }
+.corps.lointain { opacity: .45; }
+.marche { stroke: var(--couleur); stroke-width: 6; stroke-linecap: round; }
+.balustre { stroke: #2b2621; stroke-width: 2; }
+.rampe { fill: none; stroke: #2b2621; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.mur { fill: url(#hachures); stroke: #2b2621; stroke-width: 1.5; opacity: .8; }
+.porte { fill: url(#hachures-sombres); stroke: #2b2621; stroke-width: 1.5; }
+.sortie { fill: #f2b632; stroke: #2b2621; stroke-width: 2.5; filter: drop-shadow(0 0 12px #f2b632); }
+
+/* ---------- personnages */
+.perso line { stroke: #2b2621; stroke-width: 3.5; stroke-linecap: round; }
+.perso .tete { fill: #2b2621; }
+.perso .tunique { stroke: #2b2621; stroke-width: 2; }
+.voyageur .tunique { fill: #c0392b; }
+.habitant { opacity: .5; }
+.habitant .tunique { fill: #efe7d6; }
+.perso .alerte { fill: #c0392b; font: bold 26px Georgia, serif; text-anchor: middle; opacity: 0; }
+.perso.danger .alerte { opacity: 1; }
+
+/* ---------- étoiles */
+#etoiles { position: fixed; top: 3vmin; left: 0; right: 0; display: flex; justify-content: center; gap: 2vmin; font-size: 7vmin; }
+#etoiles span { color: rgba(43, 38, 33, .2); transition: color .3s, transform .3s; }
+#etoiles span.gagnee { color: #f2b632; text-shadow: 0 0 2vmin #fff, 0 .4vmin 0 #8e3b1f; transform: scale(1.15); }
+
+/* ---------- bulle */
+#bulle {
+  position: fixed; bottom: 5vmin; left: 50%; margin: 0;
+  padding: 2vmin 4vmin; border-radius: 4vmin;
+  background: #fff; border: 3px solid #2b2621; box-shadow: 0 .8vmin 0 #2b2621;
+  font-size: 4vmin; font-weight: bold; white-space: nowrap;
+  opacity: 0; transform: translate(-50%, 3vmin); transition: opacity .3s, transform .3s;
 }
-#texte { margin: 0; font-size: 14vmin; }
-#compteur { margin: 2vmin 0 0; font-size: 5vmin; font-weight: normal; font-style: italic; }
-.rebond { animation: rebond .35s; }
-@keyframes rebond { 40% { transform: scale(1.25) rotate(-4deg); } }
+#bulle.visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- révélation de la vraie œuvre */
+#revelation {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center; gap: 6vmin;
+  background: rgba(253, 246, 227, .97);
+  opacity: 0; pointer-events: none; transition: opacity 1.2s;
+}
+#revelation.visible { opacity: 1; }
+#revelation img { height: 80vmin; box-shadow: 0 2vmin 5vmin rgba(0, 0, 0, .3); border: 2vmin solid #fff; }
+#revelation div { max-width: 60vmin; }
+#revelation h1 { margin: 0 0 2vmin; font-size: 10vmin; color: #c0392b; }
+#revelation p { font-size: 4vmin; margin: 0 0 2vmin; line-height: 1.3; }
+#revelation .cartel { font-size: 2.2vmin; color: #6f675b; }
+
+/* ---------- le bord de l'escalier : "attention, le vide" */
+.vide { stroke: #c0392b; stroke-width: 4; stroke-dasharray: 6 6; }
+
+/* ---------- HUD : cœurs à gauche, étoiles au centre */
+#hud { position: fixed; top: 3vmin; left: 0; right: 0; display: flex; justify-content: center; }
+#coeurs { position: absolute; left: 4vmin; display: flex; gap: 1.5vmin; font-size: 7vmin; color: #c0392b; text-shadow: 0 .4vmin 0 #7a2318; }
+#coeurs .perdu { color: rgba(43, 38, 33, .2); text-shadow: none; }
+#etoiles { position: static; }
+
+/* ---------- signe "tourne" : juste une flèche qui tourne, sans texte */
+#tourne {
+  position: fixed; top: 14vmin; left: 50%; transform: translateX(-50%);
+  width: 16vmin; height: 16vmin; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #c0392b; border: 4px solid #2b2621; box-shadow: 0 1vmin 0 #2b2621;
+  opacity: 0; pointer-events: none;
+}
+#tourne.visible { opacity: 1; animation: pulse .5s ease-in-out infinite; }
+#tourne svg { width: 70%; fill: none; stroke: #fff; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; animation: tourne 1s linear infinite; }
+@keyframes pulse { 50% { transform: translateX(-50%) scale(1.12); } }
+@keyframes tourne { to { transform: rotate(360deg); } }
+
+/* étoile gagnée : petit "pop" */
+#etoiles.pop { animation: pop .4s; }
+@keyframes pop { 40% { transform: scale(1.3); } }
+
+/* ---------- écrans par-dessus le jeu (intro, aide, raté) */
+.ecran {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vmin;
+  background: rgba(253, 246, 227, .94); text-align: center;
+  opacity: 0; pointer-events: none; transition: opacity .4s;
+}
+.ecran.visible { opacity: 1; }
+.ecran.transparent { background: rgba(253, 246, 227, .55); justify-content: flex-end; padding-bottom: 8vmin; }
+.ecran h1 { margin: 0; font-size: 11vmin; color: #c0392b; }
+.ecran p { margin: 0; font-size: 4.2vmin; line-height: 1.35; }
+.ecran .action { font-weight: bold; font-size: 5vmin; animation: clignote 1.4s ease-in-out infinite; }
+.ecran .compte { font-size: 16vmin; font-weight: bold; color: #2b2621; }
+@keyframes clignote { 50% { opacity: .4; } }
+
+/* une roue avec deux mains qui la tournent (animation d'explication) */
+.mains { position: relative; width: 40vmin; height: 40vmin; animation: tourne-quart 2s ease-in-out infinite; }
+.roue-anim { width: 100%; height: 100%; fill: #fff3cf; stroke: #c0392b; stroke-width: 10; stroke-linecap: round; }
+.doigt { position: absolute; top: 50%; font-size: 9vmin; transform: translateY(-50%); }
+.doigt.g { left: -14%; }
+.doigt.d { right: -14%; transform: translateY(-50%) scaleX(-1); }
+
+/* écran raté : grande croix, cœurs, compte à rebours */
+.signe { font-size: 26vmin !important; font-weight: bold; color: #c0392b; line-height: 1; }
+.coeurs-grand { font-size: 10vmin !important; color: #c0392b; letter-spacing: 2vmin; }
+.coeurs-grand .perdu { color: rgba(43, 38, 33, .2); }
+@keyframes tourne-quart { 0%, 20% { transform: rotate(0); } 70%, 100% { transform: rotate(90deg); } }
+
+/* l'aide du 1er escalier : texte sur fond blanc pour rester lisible */
+#aide .action { background: #fff; border: 3px solid #2b2621; border-radius: 4vmin; padding: 2vmin 4vmin; box-shadow: 0 .8vmin 0 #2b2621; animation: none; }

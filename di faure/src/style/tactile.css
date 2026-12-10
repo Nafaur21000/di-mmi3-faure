@@ -54,3 +54,33 @@ h1 { margin: 0; font-weight: 400; font-style: italic; font-size: 8vmin; }
 .rayon { stroke: #2b2621; stroke-width: 10; stroke-linecap: round; }
 .repere { fill: #f6f2e8; stroke: #2b2621; stroke-width: 2; }
 .moyeu { fill: #f6f2e8; stroke: #2b2621; stroke-width: 3; }
+
+/* ---------- la roue de bateau (enfant) */
+body.enfant { background: radial-gradient(ellipse at center, #fff3cf 40%, #f2b632 100%); }
+body.enfant #roue { width: min(88vmin, 700px); }
+body.enfant .roue-bord { fill: #c0392b; }
+body.enfant .roue-fond { fill: #fff3cf; }
+body.enfant .rayon { stroke: #c0392b; stroke-width: 9; }
+body.enfant .poignees rect { fill: #8e3b1f; }
+body.enfant .moyeu { fill: #f2b632; stroke: #8e3b1f; stroke-width: 4; }
+#indice { fill: none; stroke: #2b2621; stroke-width: 10; stroke-linecap: round; opacity: 0; }
+
+/* feedback du jeu */
+body[data-jeu="danger"] #indice { opacity: 1; animation: clignote .45s infinite; }
+body[data-jeu="danger"] .roue-bord { fill: #e74c3c; }
+body[data-jeu="chute"] #roue { animation: secoue .4s; }
+body[data-jeu="bravo"] #roue, body[data-jeu="victoire"] #roue { animation: hop .5s; }
+@keyframes clignote { 50% { opacity: .2; } }
+@keyframes secoue { 25% { transform: translateX(-4vmin) rotate(-4deg); } 75% { transform: translateX(4vmin) rotate(4deg); } }
+@keyframes hop { 40% { transform: scale(1.08); } }
+
+/* consigne en haut de la table (enfant) */
+#consigne {
+  position: fixed; bottom: 4vmin; left: 0; right: 0; margin: 0;
+  text-align: center; font: bold 6vmin Georgia, serif; color: #2b2621;
+  min-height: 7vmin;
+}
+body[data-jeu="danger"] #consigne { color: #c0392b; font-size: 14vmin; animation: clignote .45s infinite; }
+body[data-jeu="bravo"] #consigne, body[data-jeu="victoire"] #consigne { color: #f2b632; font-size: 10vmin; text-shadow: 0 .5vmin 0 #8e3b1f; }
+body[data-jeu="rate"] #consigne, body[data-jeu="perdu"] #consigne { color: #c0392b; }
+body[data-jeu="attente"] #consigne { animation: clignote 1.2s infinite; }

@@ -6,10 +6,36 @@
   <title>Enfant · tactile</title>
   <link rel="stylesheet" href="/src/style/tactile.css" />
 </head>
-<body>
+<body class="enfant">
   <button id="retour" class="retour" aria-label="Accueil">⌂</button>
 
-  <button id="bouton" class="gros-bouton enfant">Touche !</button>
+  <p id="consigne">👆 👆</p>
+
+  <!-- Une grosse roue de bateau, colorée, à tourner à deux mains -->
+  <svg id="roue" viewBox="-120 -120 240 240">
+    <g class="volant">
+      <!-- 8 poignées tout autour -->
+      <g class="poignees">
+        <rect x="-7" y="-118" width="14" height="30" rx="7" />
+        <rect x="-7" y="-118" width="14" height="30" rx="7" transform="rotate(45)" />
+        <rect x="-7" y="-118" width="14" height="30" rx="7" transform="rotate(90)" />
+        <rect x="-7" y="-118" width="14" height="30" rx="7" transform="rotate(135)" />
+        <rect x="-7" y="-118" width="14" height="30" rx="7" transform="rotate(180)" />
+        <rect x="-7" y="-118" width="14" height="30" rx="7" transform="rotate(225)" />
+        <rect x="-7" y="-118" width="14" height="30" rx="7" transform="rotate(270)" />
+        <rect x="-7" y="-118" width="14" height="30" rx="7" transform="rotate(315)" />
+      </g>
+      <circle r="88" class="roue-bord" />
+      <circle r="74" class="roue-fond" />
+      <line x1="-74" y1="0" x2="74" y2="0" class="rayon" />
+      <line x1="0" y1="-74" x2="0" y2="74" class="rayon" />
+      <line x1="-52" y1="-52" x2="52" y2="52" class="rayon" />
+      <line x1="-52" y1="52" x2="52" y2="-52" class="rayon" />
+    </g>
+    <circle r="20" class="moyeu" />
+    <!-- flèche "tourne vite !" quand le voyageur est au bord du vide -->
+    <path id="indice" d="M 0,-104 A 104,104 0 0 1 73,-73" />
+  </svg>
 
   <script type="module" src="/src/tactileE.js"></script>
 </body>

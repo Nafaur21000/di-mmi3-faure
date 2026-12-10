@@ -1,4 +1,4 @@
 import { allerVers } from './navigation.js'
 
-document.querySelector('#adulte').addEventListener('click', () => allerVers('adulte'))
-document.querySelector('#enfant').addEventListener('click', () => allerVers('enfant'))
+document.querySelector('#adulte').addEventListener('pointerup', () => allerVers('adulte'))
+document.querySelector('#enfant').addEventListener('pointerup', () => allerVers('enfant'))
