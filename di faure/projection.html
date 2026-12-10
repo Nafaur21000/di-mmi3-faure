@@ -2,15 +2,97 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <title>Vidéoprojecteur</title>
+  <title>Projection</title>
+  <link rel="stylesheet" href="/src/style/projection.css" />
 </head>
 <body>
-  <!-- La pièce : le JS dessine les escaliers à l'intérieur -->
-  <svg id="scene" viewBox="-200 -200 400 400">
-    <g id="piece"></g>
+  <svg id="scene" viewBox="-210 -210 420 420">
+    <defs>
+      <!-- Hachures façon gravure -->
+      <pattern id="hachures" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="4" height="4" fill="#d9d1c1" />
+        <line x1="0" y1="0" x2="0" y2="4" stroke="#2b2621" stroke-width="1.1" />
+      </pattern>
+      <pattern id="hachures-sombres" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+        <rect width="3" height="3" fill="#8f8677" />
+        <line x1="0" y1="0" x2="0" y2="3" stroke="#2b2621" stroke-width="1.2" />
+      </pattern>
+      <pattern id="hachures-fond" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <rect width="7" height="7" fill="#f3eee2" />
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#d6ccb8" stroke-width=".8" />
+      </pattern>
+
+      <!-- Personnage sans visage, les pieds en (0,0) -->
+      <g id="personnage">
+        <line class="membre" x1="-2" y1="-9" x2="-4" y2="0" />
+        <line class="membre" x1="2" y1="-9" x2="4" y2="0" />
+        <path class="tunique" d="M-4.5,-22 L4.5,-22 L6.5,-9 L-6.5,-9 Z" />
+        <line class="membre" x1="-4" y1="-20" x2="-7" y2="-12" />
+        <line class="membre" x1="4" y1="-20" x2="7" y2="-12" />
+        <ellipse class="tete" cx="0" cy="-27" rx="4.2" ry="4.8" />
+      </g>
+
+      <!-- Escalier en volume : marches, contremarches, rampe, flanc -->
+      <g id="escalier">
+        <polygon class="contremarche" points="-55,42 -55,24 -65,16 -65,34" />
+        <polygon class="marche" points="-55,24 -31,24 -41,16 -65,16" />
+        <polygon class="contremarche" points="-31,24 -31,6 -41,-2 -41,16" />
+        <polygon class="marche" points="-31,6 -7,6 -17,-2 -41,-2" />
+        <polygon class="contremarche" points="-7,6 -7,-12 -17,-20 -17,-2" />
+        <polygon class="marche" points="-7,-12 17,-12 7,-20 -17,-20" />
+        <polygon class="contremarche" points="17,-12 17,-30 7,-38 7,-20" />
+        <polygon class="marche" points="17,-30 41,-30 31,-38 7,-38" />
+        <polygon class="contremarche" points="41,-30 41,-48 31,-56 31,-38" />
+        <polygon class="marche" points="41,-48 65,-48 55,-56 31,-56" />
+        <line class="balustre" x1="-53" y1="16" x2="-53" y2="-8" />
+        <line class="balustre" x1="-29" y1="-2" x2="-29" y2="-26" />
+        <line class="balustre" x1="-5" y1="-20" x2="-5" y2="-44" />
+        <line class="balustre" x1="19" y1="-38" x2="19" y2="-62" />
+        <line class="balustre" x1="43" y1="-56" x2="43" y2="-80" />
+        <polyline class="rampe" points="-53,-8 -29,-26 -5,-44 19,-62 43,-80" />
+        <use href="#personnage" x="2" y="-16" />
+        <polygon class="flanc" points="-55,56 -55,42 -55,24 -31,24 -31,6 -7,6 -7,-12 17,-12 17,-30 41,-30 41,-48 65,-48 65,-34" />
+      </g>
+
+      <!-- Tout ce qui est dans le médaillon reste à l'intérieur du cercle -->
+      <clipPath id="dans-le-cercle"><circle r="187" /></clipPath>
+
+      <!-- Arche : la base est en (0,0), elle monte vers le haut -->
+      <g id="arche">
+        <path class="encadrement" d="M-28,0 V-38 A28,28 0 0 1 28,-38 V0 Z" />
+        <path class="porte" d="M-19,0 V-36 A19,19 0 0 1 19,-36 V0 Z" />
+      </g>
+    </defs>
+
+    <!-- Le monde : un médaillon rond qui tourne avec la roue -->
+    <g id="monde">
+      <circle r="190" class="medaillon" />
+
+      <g clip-path="url(#dans-le-cercle)">
+        <!-- une arche sur chaque bord : chacune a son propre "bas" -->
+        <use href="#arche" transform="translate(0,190)" />
+        <use href="#arche" transform="translate(190,0) rotate(-90)" />
+        <use href="#arche" transform="translate(0,-190) rotate(180)" />
+        <use href="#arche" transform="translate(-190,0) rotate(90)" />
+
+        <!-- 4 escaliers, 4 gravités, chacun sa couleur -->
+        <use href="#escalier" style="--couleur:#c0573e" transform="translate(-72,72) scale(.9)" />
+        <use href="#escalier" style="--couleur:#2f6fdb" transform="translate(72,72) rotate(-90) scale(.9)" />
+        <use href="#escalier" style="--couleur:#c8902e" transform="translate(72,-72) rotate(180) scale(.9)" />
+        <use href="#escalier" style="--couleur:#3a9d5d" transform="translate(-72,-72) rotate(90) scale(.9)" />
+
+        <!-- rosace centrale -->
+        <circle r="16" class="rosace" />
+        <circle r="7" class="rosace-coeur" />
+      </g>
+
+      <!-- double filet du médaillon -->
+      <circle r="190" class="filet-epais" />
+      <circle r="181" class="filet-fin" />
+    </g>
   </svg>
 
-  <p id="gravite">Gravité : —</p>
+  <p id="cartel">d'après M.C. Escher · <i>Relativité</i> · 1953</p>
 
   <script type="module" src="/src/projection.js"></script>
 </body>

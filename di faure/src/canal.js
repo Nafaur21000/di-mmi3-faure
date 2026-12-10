@@ -1,10 +1,7 @@
-// Canal partagé entre les deux fenêtres (même origine = localhost:5173)
-const canal = new BroadcastChannel('gravite-relative')
+import { ecouter } from './canal.js'
 
-export function envoyer(type, data = {}) {
-  canal.postMessage({ type, ...data, t: performance.now() })
-}
+const monde = document.querySelector('#monde')
 
-export function ecouter(callback) {
-  canal.addEventListener('message', (e) => callback(e.data))
-}
+ecouter((angle) => {
+  monde.setAttribute('transform', `rotate(${angle})`)
+})

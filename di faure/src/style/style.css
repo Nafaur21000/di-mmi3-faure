@@ -1,0 +1,18 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #222;
+    touch-action: none; /* le navigateur ne scrolle/zoome plus : on garde le doigt pour nous */
+  }
+  
+  #cercle {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    /* 4 couleurs pour bien VOIR la rotation */
+    background: conic-gradient(white 0 90deg, #2f6fdb 90deg 180deg, #c8902e 180deg 270deg, #3a9d5d 270deg);
+  }
+
