@@ -5,6 +5,7 @@ const PAGES = {
   accueil: { tactile: '/tactile.html', projection: '/projection.html' },
   adulte: { tactile: '/tactileA.html', projection: '/projectionA.html' },
   enfant: { tactile: '/tactileE.html', projection: '/projectionE.html' },
+  quiz: { tactile: '/tactileQ.html', projection: '/projectionQ.html' },
 }
 
 // Côté tactile : on prévient le VP, puis on change de page

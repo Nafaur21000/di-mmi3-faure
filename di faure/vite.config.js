@@ -24,6 +24,8 @@ export default defineConfig({
         projection: 'projection.html',
         projectionA: 'projectionA.html',
         projectionE: 'projectionE.html',
+        tactileQ: 'tactileQ.html',
+        projectionQ: 'projectionQ.html',
       },
     },
   },

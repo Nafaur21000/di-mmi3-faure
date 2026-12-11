@@ -6,8 +6,10 @@
   <title>Adulte · tactile</title>
   <link rel="stylesheet" href="/src/style/tactile.css" />
 </head>
-<body>
+<body class="adulte">
   <button id="retour" class="retour" aria-label="Accueil">⌂</button>
+
+  <p id="consigne">Posez deux doigts sur la roue</p>
 
   <!-- La roue : se tourne à deux doigts -->
   <svg id="roue" viewBox="-110 -110 220 220">
@@ -20,6 +22,16 @@
     </g>
     <circle r="14" class="moyeu" />
   </svg>
+
+  <!-- après le moment clé : faire le quiz ou rentrer à l'accueil -->
+  <div id="choix-quiz">
+    <h2>Un petit quiz ?</h2>
+    <p>Trois questions sur ce que vous venez de découvrir.</p>
+    <div class="choix">
+      <button id="quiz-oui" class="gros-bouton">Oui</button>
+      <button id="quiz-non" class="gros-bouton">Non merci</button>
+    </div>
+  </div>
 
   <script type="module" src="/src/tactileA.js"></script>
 </body>

@@ -6,9 +6,19 @@
   <link rel="stylesheet" href="/src/style/escher.css" />
 </head>
 <body>
+  <!-- L'œuvre qui tourne avec la roue.
+       Les personnages animés sont des morceaux découpés DE l'image, posés pile au-dessus. -->
   <div id="oeuvre">
     <img src="/relativite.jpg" alt="Relativité, M.C. Escher" />
+    <div id="calque"></div>
   </div>
+
+  <!-- consigne en haut, cartel d'info à droite -->
+  <div id="consigne"><h1 id="consigne-titre"></h1><p id="consigne-texte"></p></div>
+  <div id="carte"><h2 id="carte-titre"></h2><p id="carte-texte"></p></div>
+
+  <!-- jauge de douceur : se remplit quand on tourne trop vite -->
+  <div id="jauge"><div id="jauge-niveau"></div></div>
 
   <p id="cartel">M.C. Escher · <i>Relativité</i> · lithographie, 1953</p>
 

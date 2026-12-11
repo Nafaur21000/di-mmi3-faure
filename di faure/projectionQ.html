@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quiz · projection</title>
+  <link rel="stylesheet" href="/src/style/quiz.css" />
+</head>
+<body data-vue="niveau">
+  <!-- l'œuvre en fond, discrète -->
+  <img id="fond" src="/relativite.jpg" alt="" />
+
+  <main>
+    <!-- choix du niveau -->
+    <section id="vue-niveau">
+      <p class="surtitre">Quiz · Relativité</p>
+      <h1>Choisissez un niveau sur la table</h1>
+      <div class="niveaux"><span class="facile">Facile</span><span class="moyen">Moyen</span><span class="difficile">Difficile</span></div>
+    </section>
+
+    <!-- une question -->
+    <section id="vue-question">
+      <p class="surtitre" id="numero"></p>
+      <h1 id="question"></h1>
+      <div id="saisie"></div>
+      <div id="propositions"></div>
+      <p id="verdict"></p>
+    </section>
+
+    <!-- le score -->
+    <section id="vue-score">
+      <p class="surtitre">Votre score</p>
+      <p id="score"></p>
+      <p id="etoiles"></p>
+      <p id="message"></p>
+      <p class="petit">Retour à l’accueil dans quelques secondes…</p>
+    </section>
+  </main>
+
+  <script type="module" src="/src/projectionQ.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, #efe9dc 55%, #d8ccb4 100%);
+  color: #2b2621; font-family: Georgia, serif; text-align: center;
+}
+
+/* l'œuvre, très grande et très pâle, derrière */
+#fond {
+  position: fixed; width: 130vmax; height: 130vmax; object-fit: cover;
+  opacity: .1; filter: sepia(.4);
+  animation: tourne 180s linear infinite;
+}
+@keyframes tourne { to { transform: rotate(360deg); } }
+
+main { position: relative; width: 80vw; }
+section { display: none; flex-direction: column; align-items: center; gap: 3vmin; }
+body[data-vue="niveau"] #vue-niveau,
+body[data-vue="question"] #vue-question,
+body[data-vue="score"] #vue-score { display: flex; animation: apparait .4s; }
+@keyframes apparait { from { opacity: 0; transform: translateY(2vmin); } }
+
+.surtitre { margin: 0; font-size: 2.8vmin; letter-spacing: .25em; text-transform: uppercase; color: #6f675b; }
+h1 { margin: 0; font-size: 6vmin; font-weight: 400; font-style: italic; line-height: 1.25; max-width: 70vw; }
+
+.niveaux { display: flex; gap: 4vmin; font-size: 3.5vmin; }
+.niveaux span { padding: 1.5vmin 4vmin; border-radius: 5vmin; color: #fff; }
+.niveaux .facile { background: #3a9d5d; }
+.niveaux .moyen { background: #c8902e; }
+.niveaux .difficile { background: #c0392b; }
+
+/* la réponse tapée, en direct */
+#saisie {
+  min-width: 30vmin; padding: 2vmin 5vmin;
+  font: bold 12vmin Georgia, serif; letter-spacing: .2em;
+  background: #fbf8f1; border: .5vmin solid #2b2621; border-radius: 2vmin;
+  transition: background .3s, color .3s;
+}
+body.juste #saisie { background: #3a9d5d; color: #fff; }
+body.faux #saisie { background: #c0392b; color: #fff; }
+
+/* les 4 propositions */
+#propositions { display: flex; gap: 3vmin; }
+#propositions span {
+  min-width: 16vmin; padding: 2.5vmin 3vmin;
+  font: bold 6vmin Georgia, serif;
+  background: #fbf8f1; border: .4vmin solid #2b2621; border-radius: 2vmin;
+}
+#propositions span.juste { background: #3a9d5d; color: #fff; }
+#propositions span.faux { background: #c0392b; color: #fff; }
+
+#verdict { margin: 0; font-size: 4vmin; min-height: 5vmin; }
+body.juste #verdict { color: #3a9d5d; font-weight: bold; }
+body.faux #verdict { color: #c0392b; }
+
+/* score */
+#score { margin: 0; font: bold 22vmin Georgia, serif; line-height: 1; }
+#etoiles { margin: 0; font-size: 10vmin; }
+#etoiles span { color: rgba(43, 38, 33, .15); }
+#etoiles span.gagnee { color: #f2b632; text-shadow: 0 .5vmin 0 #8e3b1f; }
+#message { margin: 0; font-size: 4.5vmin; font-style: italic; }
+.petit { margin: 0; font-size: 2.4vmin; color: #6f675b; }

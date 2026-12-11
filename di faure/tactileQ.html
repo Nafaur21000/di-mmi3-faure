@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>Quiz · tactile</title>
+  <link rel="stylesheet" href="/src/style/tactile.css" />
+</head>
+<body class="quiz" data-vue="niveau">
+  <button id="retour" class="retour" aria-label="Accueil">⌂</button>
+
+  <!-- 1. choix du niveau -->
+  <div id="vue-niveau" class="ecran-quiz">
+    <h2>Choisissez un niveau</h2>
+    <div class="niveaux">
+      <button class="gros-bouton" data-niveau="facile">Facile</button>
+      <button class="gros-bouton" data-niveau="moyen">Moyen</button>
+      <button class="gros-bouton" data-niveau="difficile">Difficile</button>
+    </div>
+  </div>
+
+  <!-- 2. une question : on tape la réponse au pavé, ou on demande un indice -->
+  <div id="vue-question" class="ecran-quiz">
+    <div id="saisie"></div>
+
+    <div class="pave">
+      <button data-chiffre="1">1</button><button data-chiffre="2">2</button><button data-chiffre="3">3</button>
+      <button data-chiffre="4">4</button><button data-chiffre="5">5</button><button data-chiffre="6">6</button>
+      <button data-chiffre="7">7</button><button data-chiffre="8">8</button><button data-chiffre="9">9</button>
+      <button class="effacer" id="effacer">⌫</button><button data-chiffre="0">0</button><button class="valider" id="valider">OK</button>
+    </div>
+
+    <div class="propositions" id="propositions"></div>
+
+    <div class="actions">
+      <button id="btn-indice">Indice : 4 propositions</button>
+    </div>
+  </div>
+
+  <!-- 3. le score -->
+  <div id="vue-score" class="ecran-quiz">
+    <h2>Votre score</h2>
+    <p class="note" id="note"></p>
+  </div>
+
+  <script type="module" src="/src/tactileQ.js"></script>
+</body>
+</html>

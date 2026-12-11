@@ -6,12 +6,13 @@ body {
   justify-content: center;
   background: radial-gradient(ellipse at center, #efe9dc 55%, #d8ccb4 100%);
   font-family: Georgia, serif;
+  color: #2b2621;
+  --couleur: #2f6fdb;
 }
 
-/* L'œuvre, présentée comme une gravure encadrée.
-   90vmin = presque toute la hauteur : en tournant, seuls les coins
-   dépassent un instant en haut et en bas, vers 45°. */
+/* ---------- l'œuvre */
 #oeuvre {
+  position: relative;
   width: 90vmin;
   height: 90vmin;
   padding: 2vmin;
@@ -21,19 +22,96 @@ body {
   transition: transform 60ms linear;
   box-sizing: border-box;
 }
+#oeuvre img { width: 100%; height: 100%; display: block; transition: filter .6s; }
 
-#oeuvre img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+/* le calque des personnages a exactement la taille de l'image */
+#calque { position: absolute; inset: 2vmin; }
 
-#cartel {
-  position: fixed;
-  bottom: 3vmin;
-  left: 4vmin;
-  margin: 0;
-  color: #6f675b;
-  font-size: 2.2vmin;
+/* ---------- personnages découpés de l'image */
+.personnage, .trou {
+  position: absolute;
+  background-image: url('/relativite.jpg');
+  background-repeat: no-repeat;
+  /* bords fondus : le morceau se confond avec la gravure */
+  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent 100%);
 }
+.trou { filter: blur(3px) brightness(.8); opacity: 0; }   /* visible seulement quand le personnage est parti */
+.personnage { transition: filter .4s, opacity .4s; transform-origin: 50% 80%; }
+
+/* pendant la recherche : l'œuvre s'assombrit, le guide brille */
+body.focus #oeuvre img { filter: brightness(.55) sepia(.3); }
+body.focus .personnage { filter: brightness(.55) sepia(.3); }
+.personnage.guide {
+  filter: none !important;
+  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 85%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side, #000 85%, transparent 100%);
+}
+/* halo autour du guide */
+#halo {
+  position: absolute; border-radius: 50%;
+  border: .5vmin solid var(--couleur);
+  box-shadow: 0 0 2vmin var(--couleur), inset 0 0 2vmin var(--couleur);
+  opacity: 0; pointer-events: none; transition: opacity .4s;
+}
+body.focus #halo { opacity: 1; animation: halo 1.4s ease-in-out infinite; }
+@keyframes halo { 50% { transform: scale(1.18); } }
+
+/* sa famille (même gravité) s'allume quand on l'a trouvé */
+.personnage.famille { filter: drop-shadow(0 0 .8vmin var(--couleur)) brightness(1.1) !important; }
+/* vivant : il "marche" sur place */
+.personnage.vivant { animation: marche .5s ease-in-out infinite; }
+@keyframes marche { 50% { translate: 0 -6%; } }
+
+/* moment clé : tout s'éclaire */
+body.final #oeuvre img { filter: brightness(1.05); }
+
+/* ---------- consigne et carte */
+#consigne {
+  position: fixed; left: 4vw; top: 50%; width: 30vmin; transform: translateY(-50%);
+  opacity: 0; transition: opacity .5s; pointer-events: none;
+}
+#consigne.visible { opacity: 1; }
+#consigne h1 { margin: 0 0 1.5vmin; font-size: 4.5vmin; font-weight: 400; font-style: italic; color: var(--couleur); }
+#consigne p { margin: 0; font-size: 2.6vmin; line-height: 1.45; }
+
+#carte {
+  position: fixed; right: 4vw; top: 50%; width: 34vmin; padding: 3.5vmin;
+  background: #fbf8f1; border-top: 1.2vmin solid var(--couleur);
+  box-shadow: 0 1.5vmin 4vmin rgba(60, 45, 25, .3);
+  opacity: 0; transform: translateY(-50%) scale(.9); transition: opacity .5s, transform .5s;
+}
+#carte.visible { opacity: 1; transform: translateY(-50%) scale(1); }
+#carte h2 { margin: 0 0 2vmin; font-size: 3.4vmin; font-weight: 400; font-style: italic; color: var(--couleur); }
+#carte p { margin: 0; font-size: 2.5vmin; line-height: 1.5; }
+
+/* ---------- jauge de douceur */
+#jauge {
+  position: fixed; bottom: 4vmin; left: 50%; width: 30vmin; height: 1.4vmin;
+  transform: translateX(-50%); border-radius: 1vmin; background: rgba(43, 38, 33, .15);
+  overflow: hidden; opacity: 0; transition: opacity .4s;
+}
+body.jauge-visible #jauge { opacity: 1; }
+#jauge-niveau { height: 100%; width: 0; background: #3a9d5d; transition: width .1s, background .2s; }
+#jauge.danger #jauge-niveau { background: #c0392b; }
+
+#cartel { position: fixed; bottom: 3vmin; left: 4vmin; margin: 0; color: #6f675b; font-size: 2.2vmin; }
+
+/* ---------- chute */
+#oeuvre.secousse { animation: secousse .35s; }
+@keyframes secousse { 25% { translate: -1vmin 0; } 75% { translate: 1vmin 0; } }
+.personnage.decroche {
+  filter: none !important;
+  z-index: 10;
+  /* bords fondus, et une ombre portée : il se détache du papier */
+  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 80%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side, #000 80%, transparent 100%);
+  filter: drop-shadow(0 1vmin 1vmin rgba(0, 0, 0, .6)) !important;
+}
+.grain {
+  position: absolute; width: .8vmin; height: .8vmin; border-radius: 50%;
+  background: #8f8677; pointer-events: none;
+  animation: grain .9s ease-out forwards;
+}
+@keyframes grain { to { transform: translate(var(--dx), var(--dy)) scale(.3); opacity: 0; } }
+body.en-chute #halo { opacity: 0 !important; }
