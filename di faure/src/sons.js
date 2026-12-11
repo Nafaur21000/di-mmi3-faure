@@ -1,0 +1,79 @@
+// Petits sons fabriqués par le navigateur (Web Audio) : aucun fichier à charger.
+// On les joue depuis la TABLE : c'est elle qu'on touche, donc le navigateur
+// autorise le son. Au musée, table et VP sont sur le même PC → mêmes haut-parleurs.
+
+let ctx = null
+let grondement = null
+
+// à appeler au premier toucher (les navigateurs bloquent le son avant)
+export function activerSon() {
+  if (!ctx) ctx = new AudioContext()
+  if (ctx.state === 'suspended') ctx.resume()
+}
+
+function note(freq, duree, { type = 'sine', volume = 0.2, decalage = 0, glisse = null } = {}) {
+  if (!ctx) return
+  const t = ctx.currentTime + decalage
+  const osc = ctx.createOscillator()
+  const gain = ctx.createGain()
+  osc.type = type
+  osc.frequency.setValueAtTime(freq, t)
+  if (glisse) osc.frequency.exponentialRampToValueAtTime(glisse, t + duree)
+  gain.gain.setValueAtTime(volume, t)
+  gain.gain.exponentialRampToValueAtTime(0.001, t + duree)
+  osc.connect(gain).connect(ctx.destination)
+  osc.start(t)
+  osc.stop(t + duree + 0.05)
+}
+
+// petit bruit sourd (pour les pas et les atterrissages)
+function choc(volume = 0.25, grave = 120) {
+  if (!ctx) return
+  const duree = 0.08
+  const buffer = ctx.createBuffer(1, ctx.sampleRate * duree, ctx.sampleRate)
+  const d = buffer.getChannelData(0)
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length)
+  const src = ctx.createBufferSource()
+  src.buffer = buffer
+  const filtre = ctx.createBiquadFilter()
+  filtre.type = 'lowpass'
+  filtre.frequency.value = grave * 6
+  const gain = ctx.createGain()
+  gain.gain.value = volume
+  src.connect(filtre).connect(gain).connect(ctx.destination)
+  src.start()
+}
+
+export const SONS = {
+  pas: () => choc(0.12, 90),
+  atterrit: () => { choc(0.35, 60); note(110, 0.2, { volume: 0.2 }) },
+  etoile: () => [880, 1175, 1568].forEach((f, i) => note(f, 0.3, { type: 'triangle', volume: 0.15, decalage: i * 0.07 })),
+  chute: () => { note(900, 1.1, { type: 'triangle', volume: 0.18, glisse: 90 }); setTimeout(() => choc(0.4, 50), 1000) },
+  compte: () => note(660, 0.15, { type: 'square', volume: 0.08 }),
+  go: () => note(990, 0.35, { type: 'square', volume: 0.1 }),
+  depart: () => [523, 659].forEach((f, i) => note(f, 0.2, { type: 'triangle', volume: 0.15, decalage: i * 0.1 })),
+  victoire: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) =>
+    note(f, i === 5 ? 0.8 : 0.22, { type: 'triangle', volume: 0.16, decalage: i * 0.14 })),
+  medaille: () => note(1568, 1.2, { type: 'sine', volume: 0.12 }),
+}
+
+// Grondement de pierre pendant que la pièce tourne (volume = vitesse de la roue)
+export function gronder(vitesse) {
+  if (!ctx) return
+  if (!grondement) {
+    const buffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate)
+    const d = buffer.getChannelData(0)
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
+    const src = ctx.createBufferSource()
+    src.buffer = buffer
+    src.loop = true
+    const filtre = ctx.createBiquadFilter()
+    filtre.type = 'lowpass'
+    filtre.frequency.value = 180
+    grondement = ctx.createGain()
+    grondement.gain.value = 0
+    src.connect(filtre).connect(grondement).connect(ctx.destination)
+    src.start()
+  }
+  grondement.gain.setTargetAtTime(Math.min(vitesse / 400, 0.5), ctx.currentTime, 0.06)
+}

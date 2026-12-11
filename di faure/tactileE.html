@@ -6,7 +6,7 @@
   <title>Enfant · tactile</title>
   <link rel="stylesheet" href="/src/style/tactile.css" />
 </head>
-<body class="enfant">
+<body class="enfant" data-jeu="niveau">
   <button id="retour" class="retour" aria-label="Accueil">⌂</button>
 
   <p id="consigne">👆 👆</p>
@@ -36,6 +36,13 @@
     <!-- flèche "tourne vite !" quand le voyageur est au bord du vide -->
     <path id="indice" d="M 0,-104 A 104,104 0 0 1 73,-73" />
   </svg>
+
+  <!-- choix du niveau : par-dessus la roue, au début de chaque partie -->
+  <div id="niveaux">
+    <button data-niveau="tortue">🐢</button>
+    <button data-niveau="lapin">🐇</button>
+    <button data-niveau="fusee">🚀</button>
+  </div>
 
   <script type="module" src="/src/tactileE.js"></script>
 </body>

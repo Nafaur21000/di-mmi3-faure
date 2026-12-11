@@ -1,5 +1,6 @@
 import { envoyer, ecouter } from './canal.js'
 import { suivreLaTable } from './navigation.js'
+import { PERSONNAGES, decouper, placer } from './personnages.js'
 
 suivreLaTable()
 
@@ -9,12 +10,22 @@ suivreLaTable()
 const NB_ESCALIERS = 6        // 6 escaliers → 5 murs à transformer en sol
 const W = 34, H = 22          // largeur et hauteur d'une marche
 const ZOOM = 1.6              // la caméra est proche du voyageur
-const DUREE_DEPART = 5200     // ms pour un escalier
-const ACCELERATION = 0.9      // chaque escalier un peu plus rapide
-const TOLERANCE = 25          // ±25° autour du bon quart de tour
-const ATTENTE_BORD = 500      // il hésite très peu au bord avant de tomber
+// Les 3 niveaux : on choisit au début (tortue, lapin, fusée).
+// Dans chaque niveau la vitesse reste progressive : chaque escalier est plus rapide que le précédent.
+//   duree        : ms pour traverser le 1er escalier
+//   acceleration : 0.9 = l'escalier suivant prend 10 % de temps en moins
+//   tolerance    : de combien de degrés on peut se tromper sur le quart de tour
+//   attenteBord  : combien de temps il hésite au bord du vide avant de tomber
+const NIVEAUX = {
+  tortue: { duree: 7500, acceleration: 0.94, tolerance: 35, attenteBord: 1200 },
+  lapin: { duree: 5200, acceleration: 0.90, tolerance: 25, attenteBord: 500 },
+  fusee: { duree: 3500, acceleration: 0.78, tolerance: 20, attenteBord: 250 },
+}
+let reglages = NIVEAUX.lapin
 const VIES = 3
 const COULEURS = ['#2f6fdb', '#c8902e', '#3a9d5d', '#c0392b', '#8e44ad', '#16a085']
+// les habitants du tableau qu'on gagne, un par mur franchi (voir personnages.js)
+const HABITANTS = ['haut-centre', 'droite', 'bas-centre', 'bas-gauche', 'table']
 
 // =============================================================
 // Outils
@@ -121,16 +132,23 @@ function dessinerPorte() {
 function personnage(parent, classe) {
   const g = creer('g', { class: `perso ${classe}` }, parent)
   const corps = creer('g', {}, g)
+  const bg = creer('line', { x1: -5, y1: -29, x2: -8, y2: -16 }, corps)     // bras derrière
   const jg = creer('line', { x1: -3, y1: -14, x2: -5, y2: 0 }, corps)
   const jd = creer('line', { x1: 3, y1: -14, x2: 5, y2: 0 }, corps)
   creer('path', { class: 'tunique', d: 'M-6,-32 Q0,-35 6,-32 L9,-13 L-9,-13 Z' }, corps)
-  creer('ellipse', { class: 'tete', cx: 0, cy: -40, rx: 6.5, ry: 7.5 }, corps)
+  const bd = creer('line', { x1: 5, y1: -29, x2: 8, y2: -16 }, corps)       // bras devant
+  const tete = creer('ellipse', { class: 'tete', cx: 0, cy: -40, rx: 6.5, ry: 7.5 }, corps)
   const alerte = creer('text', { class: 'alerte', x: 0, y: -56 }, corps)
   alerte.textContent = '!'
   return {
     g,
     placer([x, y], r) { g.setAttribute('transform', `translate(${x},${y}) rotate(${r})`) },
-    marcher(phase) { const s = Math.sin(phase) * 5; jg.setAttribute('x2', -3 - s); jd.setAttribute('x2', 3 + s) },
+    marcher(phase) {
+      const s = Math.sin(phase) * 5
+      jg.setAttribute('x2', -3 - s); jd.setAttribute('x2', 3 + s)              // jambes
+      bg.setAttribute('x2', -6 + s * 0.9); bd.setAttribute('x2', 6 - s * 0.9)  // bras en opposition
+      tete.setAttribute('cy', -40 - Math.abs(Math.cos(phase)) * 1.5)            // la tête monte et descend
+    },
     vaciller(a, danger) { corps.setAttribute('transform', `rotate(${a})`); g.classList.toggle('danger', danger) },
   }
 }
@@ -149,7 +167,7 @@ let base = 0              // angle de la roue quand on (re)commence → la pièc
 let etat = 'attente'
 let s = 0                 // escalier actuel
 let d = 0                 // distance parcourue sur cet escalier
-let duree = DUREE_DEPART
+let duree = reglages.duree
 let tempsAuBord = 0
 let etoiles = 0
 let vies = VIES
@@ -162,7 +180,14 @@ ecouter((msg) => {
   if (msg.type === 'angle') angle = msg.angle
   // deux mains posées sur la roue → on commence
   if (msg.type === 'doigts' && msg.n >= 2 && etat === 'attente') commencer()
+  // la table vient de s'ouvrir : on lui redit où on en est
+  if (msg.type === 'hello') { const e = dernierSignal; dernierSignal = ''; signaler(e) }
+  // le niveau est choisi sur la table
+  if (msg.type === 'niveau' && etat === 'niveau' && NIVEAUX[msg.niveau]) choisirNiveau(msg.niveau)
 })
+
+// le son est joué par la table (c'est elle qu'on touche, donc le navigateur l'autorise)
+function son(nom) { envoyer({ type: 'son', nom }) }
 
 function signaler(etatJeu) {
   if (etatJeu === dernierSignal) return
@@ -175,6 +200,56 @@ function majHud() {
     `<span class="${i < etoiles ? 'gagnee' : ''}">★</span>`).join('')
   $('#coeurs').innerHTML = Array.from({ length: VIES }, (_, i) =>
     `<span class="${i < vies ? '' : 'perdu'}">♥</span>`).join('')
+  majCarnet()
+}
+
+// ---------- le carnet : une case par habitant à retrouver
+function majCarnet() {
+  const carnet = $('#carnet')
+  carnet.replaceChildren()
+  HABITANTS.forEach((id, i) => {
+    const caseCarnet = document.createElement('div')
+    caseCarnet.className = 'case' + (i < etoiles ? ' trouve' : '')
+    if (i < etoiles) {
+      const vignette = document.createElement('div')
+      vignette.className = 'vignette'
+      decouper(vignette, PERSONNAGES.find((p) => p.id === id))
+      caseCarnet.append(vignette)
+    } else caseCarnet.textContent = '?'
+    carnet.append(caseCarnet)
+  })
+}
+
+// ---------- un habitant du tableau s'envole depuis le voyageur jusqu'au carnet
+function envolerHabitant(i) {
+  const p = PERSONNAGES.find((q) => q.id === HABITANTS[i])
+  const vole = document.createElement('div')
+  vole.className = 'vignette volante'
+  decouper(vole, p)
+  document.body.append(vole)
+  const cible = $('#carnet').children[i].getBoundingClientRect()
+  requestAnimationFrame(() => {
+    vole.style.left = `${cible.left}px`
+    vole.style.top = `${cible.top}px`
+    vole.style.width = `${cible.width}px`
+    vole.style.height = `${cible.height}px`
+    vole.style.transform = 'rotate(360deg)'
+  })
+  setTimeout(() => { vole.remove(); majHud(); son('etoile') }, 900)
+}
+
+// ---------- petit nuage de poussière sous les pieds
+function poussiere([x, y], rotation) {
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI - Math.PI   // vers le haut, en éventail
+    const dx = Math.cos(a) * 22, dy = Math.sin(a) * 10
+    const [rx, ry] = tourner([dx, dy], rotation)
+    const grain = creer('circle', { class: 'grain', cx: x, cy: y, r: 3 }, $('#acteurs'))
+    grain.animate(
+      [{ transform: 'translate(0,0)', opacity: 0.8 }, { transform: `translate(${rx}px,${ry}px)`, opacity: 0 }],
+      { duration: 600, easing: 'ease-out' },
+    ).onfinish = () => grain.remove()
+  }
 }
 
 
@@ -182,12 +257,29 @@ function montrer(id, visible) { $(id).classList.toggle('visible', visible) }
 
 // ---------- début / fin de partie
 function attendre() {
-  etat = 'attente'; s = 0; d = 0; duree = DUREE_DEPART; etoiles = 0; vies = VIES
+  // nouvelle partie : on commence par choisir le niveau
+  etat = 'niveau'
+  remettreAZero()
+  montrer('#intro', false)
+  montrer('#choix-niveau', true)
+  signaler('niveau')
+}
+
+function remettreAZero() {
+  s = 0; d = 0; duree = reglages.duree; etoiles = 0; vies = VIES
   $('#revelation').classList.remove('visible')
   $('#fixe').replaceChildren()
-  montrer('#intro', true)
   majHud()
+}
+
+function choisirNiveau(nom) {
+  reglages = NIVEAUX[nom]
+  remettreAZero()
+  montrer('#choix-niveau', false)
+  montrer('#intro', true)            // maintenant : poser deux doigts pour partir
+  etat = 'attente'
   signaler('attente')
+  son('depart')
 }
 
 function commencer() {
@@ -195,13 +287,18 @@ function commencer() {
   montrer('#intro', false)
   etat = 'marche'
   signaler('marche')
+  son('depart')
 }
 
 // ---------- le mur d'en face est devenu le sol : on continue
 function passer() {
-  s++; d = 0; etat = 'marche'; duree *= ACCELERATION; etoiles++
-  majHud()
+  s++; d = 0; etat = 'marche'; duree *= reglages.acceleration; etoiles++
+  $('#etoiles').innerHTML = Array.from({ length: NB_ESCALIERS - 1 }, (_, i) =>
+    `<span class="${i < etoiles ? 'gagnee' : ''}">★</span>`).join('')
   signaler('bravo')
+  son('atterrit')
+  poussiere(surLEscalier(ESCALIERS[s], 0), -90 * s)
+  envolerHabitant(etoiles - 1)
   $('#etoiles').classList.remove('pop'); void $('#etoiles').offsetWidth; $('#etoiles').classList.add('pop')
 }
 
@@ -211,6 +308,7 @@ function tomber() {
   vies--
   majHud()
   signaler('rate')
+  son('chute')
   const clone = personnage($('#fixe'), 'voyageur')
   const t0 = performance.now()
   const anim = (t) => {
@@ -235,14 +333,16 @@ function ecranRate() {
 
   let n = 3
   $('#compte').textContent = n
+  son('compte')
   const tic = setInterval(() => {
     n--
     $('#compte').textContent = n > 0 ? n : 'GO !'
+    son(n > 0 ? 'compte' : 'go')
     if (n > 0) return
     clearInterval(tic)
     setTimeout(() => {
       montrer('#rate', false)
-      if (perdu) { attendre(); commencer() }   // plus de cœurs : tout depuis le début
+      if (perdu) { remettreAZero(); commencer() }   // plus de cœurs : tout depuis le début (même niveau)
       else {
         base = angle - s * 90                  // on recale : la pièce est remise droite pour cet escalier
         d = 0; etat = 'marche'
@@ -255,9 +355,28 @@ function ecranRate() {
 function gagner() {
   etat = 'victoire'
   signaler('victoire')
+  son('victoire')
   lancerConfettis()
-  setTimeout(() => $('#revelation').classList.add('visible'), 2200)
-  setTimeout(attendre, 16000)
+
+  // la médaille dépend des cœurs qui restent
+  const medailles = { 3: ['or', '🥇'], 2: ['argent', '🥈'], 1: ['bronze', '🥉'] }
+  const [nom, icone] = medailles[vies] ?? medailles[1]
+  $('#medaille').className = nom
+  $('#medaille').textContent = icone
+
+  // les habitants retrouvés s'allument À LEUR PLACE dans le vrai tableau
+  const lumieres = $('#lumieres')
+  lumieres.replaceChildren()
+  HABITANTS.forEach((id, i) => {
+    const l = document.createElement('div')
+    l.className = 'lumiere'
+    l.style.animationDelay = `${2.8 + i * 0.5}s`
+    placer(l, PERSONNAGES.find((p) => p.id === id), 4)
+    lumieres.append(l)
+  })
+
+  setTimeout(() => { $('#revelation').classList.add('visible'); son('medaille') }, 2200)
+  setTimeout(attendre, 18000)
 }
 
 // =============================================================
@@ -270,8 +389,8 @@ function boucle(t) {
   const e = ESCALIERS[s]
   const dernier = s === NB_ESCALIERS - 1
   const a = angleJeu()
-  const suivantOk = ecart(a, (s + 1) * 90) <= TOLERANCE
-  const solOk = ecart(a, s * 90) <= TOLERANCE
+  const suivantOk = ecart(a, (s + 1) * 90) <= reglages.tolerance
+  const solOk = ecart(a, s * 90) <= reglages.tolerance
   const critique = !dernier && d > e.longueur * 0.6 && !suivantOk   // le moment où il faut tourner
 
   if (etat === 'marche') {
@@ -286,7 +405,7 @@ function boucle(t) {
   } else if (etat === 'bord') {
     tempsAuBord += dt
     if (suivantOk) passer()                                           // sauvé de justesse !
-    else if (tempsAuBord > ATTENTE_BORD) tomber()
+    else if (tempsAuBord > reglages.attenteBord) tomber()
   }
 
   // --- petit signe "tourne" (une flèche, pas de texte)

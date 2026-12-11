@@ -1,28 +1,8 @@
 import { envoyer, ecouter } from './canal.js'
 import { suivreLaTable } from './navigation.js'
+import { IMAGE, PERSONNAGES, decouper, placer } from './personnages.js'
 
 suivreLaTable()
-
-// =============================================================
-// Les personnages de la gravure.
-// Positions mesurées sur une grille de 324 de large (ton image fait 3699 × 3543 px :
-// on garde les mêmes proportions, donc ça marche quelle que soit sa taille).
-// gravite : 0 = à l'endroit pour nous · 90 = tête vers la gauche · 270 = tête vers la droite
-// (= l'angle dont il faut tourner l'œuvre pour les remettre à l'endroit)
-// =============================================================
-const IMAGE = { largeur: 324, hauteur: 324 * 3543 / 3699 }
-
-const PERSONNAGES = [
-  { id: 'haut-centre', x: 110, y: 40, l: 34, h: 30, gravite: 90 },
-  { id: 'gauche-assis', x: 37, y: 66, l: 28, h: 18, gravite: 90 },
-  { id: 'centre', x: 136, y: 130, l: 34, h: 30, gravite: 90 },
-  { id: 'bas-gauche', x: 52, y: 244, l: 48, h: 22, gravite: 90 },
-  { id: 'droite', x: 186, y: 196, l: 44, h: 24, gravite: 270 },
-  { id: 'table', x: 268, y: 198, l: 36, h: 44, gravite: 270 },
-  { id: 'haut-droite', x: 248, y: 70, l: 20, h: 32, gravite: 0 },
-  { id: 'bas-centre', x: 163, y: 240, l: 26, h: 52, gravite: 0 },
-  { id: 'balcon', x: 96, y: 110, l: 24, h: 30, gravite: 0 },
-]
 
 // Le parcours : un personnage guide par gravité, dans cet ordre
 const ETAPES = [
@@ -71,12 +51,8 @@ function tourner([x, y], deg) {
 function morceau(p, classe) {
   const el = document.createElement('div')
   el.className = classe
-  el.style.left = `${(p.x / IMAGE.largeur) * 100}%`
-  el.style.top = `${(p.y / IMAGE.hauteur) * 100}%`
-  el.style.width = `${(p.l / IMAGE.largeur) * 100}%`
-  el.style.height = `${(p.h / IMAGE.hauteur) * 100}%`
-  el.style.backgroundSize = `${(IMAGE.largeur / p.l) * 100}% ${(IMAGE.hauteur / p.h) * 100}%`
-  el.style.backgroundPosition = `${(p.x / (IMAGE.largeur - p.l)) * 100}% ${(p.y / (IMAGE.hauteur - p.h)) * 100}%`
+  placer(el, p)
+  decouper(el, p)
   calque.append(el)
   return el
 }
@@ -88,13 +64,7 @@ for (const p of PERSONNAGES) {
 const halo = document.createElement('div')
 halo.id = 'halo'
 calque.append(halo)
-function placerHalo(p) {
-  const marge = 6
-  halo.style.left = `${((p.x - marge) / IMAGE.largeur) * 100}%`
-  halo.style.top = `${((p.y - marge) / IMAGE.hauteur) * 100}%`
-  halo.style.width = `${((p.l + 2 * marge) / IMAGE.largeur) * 100}%`
-  halo.style.height = `${((p.h + 2 * marge) / IMAGE.hauteur) * 100}%`
-}
+function placerHalo(p) { placer(halo, p, 6) }
 const trouver = (id) => PERSONNAGES.find((p) => p.id === id)
 
 // =============================================================

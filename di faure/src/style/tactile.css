@@ -153,3 +153,20 @@ body.choix-visible #choix-quiz { display: flex; animation: apparait .4s; }
 .propositions button.faux { background: #c0392b; color: #fff; }
 
 #vue-score .note { font: bold 18vmin Georgia, serif; margin: 0; }
+
+/* ---------- choix du niveau (enfant) */
+#niveaux {
+  position: fixed; inset: 0; display: none;
+  align-items: center; justify-content: center; gap: 6vmin;
+  background: rgba(255, 243, 207, .94);
+}
+body[data-jeu="niveau"] #niveaux { display: flex; }
+#niveaux button {
+  width: 26vmin; height: 26vmin; border-radius: 50%;
+  border: 4px solid #2b2621; background: #fff; box-shadow: 0 1vmin 0 #2b2621;
+  font-size: 14vmin; cursor: pointer;
+}
+#niveaux button:active { transform: translateY(1vmin); box-shadow: none; }
+
+/* le bouton maison reste toujours au-dessus des écrans de choix */
+.retour { z-index: 20; }

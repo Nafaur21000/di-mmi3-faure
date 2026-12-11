@@ -36,9 +36,21 @@
     <div id="coeurs"></div>
     <div id="etoiles"></div>
   </div>
+
+  <!-- en bas : le carnet des habitants du tableau qu'on a retrouvés -->
+  <div id="carnet"></div>
   <!-- petit signe "!" + flèche quand il faut tourner (sans texte) -->
   <div id="tourne">
     <svg viewBox="-60 -60 120 120"><path d="M-38,-20 A42,42 0 1 1 -30,30" /><path d="M-48,-34 L-38,-20 L-22,-28" /></svg>
+  </div>
+
+  <!-- choix du niveau : tortue, lapin, fusée (sans texte) -->
+  <div id="choix-niveau" class="ecran">
+    <div class="vitesses">
+      <span class="vitesse">🐢</span>
+      <span class="vitesse">🐇</span>
+      <span class="vitesse">🚀</span>
+    </div>
   </div>
 
   <!-- intro : deux doigts qui tournent la roue (pas de phrase) -->
@@ -56,12 +68,16 @@
     <p id="compte" class="compte">3</p>
   </div>
 
-  <!-- la révélation finale : la vraie œuvre -->
+  <!-- la révélation finale : la vraie œuvre, avec les habitants retrouvés qui s'allument -->
   <div id="revelation">
-    <img src="/relativite.jpg" alt="Relativité, M.C. Escher" />
+    <div id="tableau">
+      <img src="/relativite.jpg" alt="Relativité, M.C. Escher" />
+      <div id="lumieres"></div>
+    </div>
     <div>
-      <h1>Bravo !</h1>
-      <p>Chez Escher, un mur peut devenir un sol !</p>
+      <div id="medaille"></div>
+      <h1>Bravo&nbsp;!</h1>
+      <p>Tu as retrouvé les habitants du tableau d’Escher.<br>Chez lui, un mur peut devenir un sol&nbsp;!</p>
       <p class="cartel">M.C. Escher · <i>Relativité</i> · 1953</p>
     </div>
   </div>
