@@ -164,9 +164,21 @@ body[data-jeu="niveau"] #niveaux { display: flex; }
 #niveaux button {
   width: 26vmin; height: 26vmin; border-radius: 50%;
   border: 4px solid #2b2621; background: #fff; box-shadow: 0 1vmin 0 #2b2621;
-  font-size: 14vmin; cursor: pointer;
+  display: grid; place-items: center; padding: 0; cursor: pointer;
 }
 #niveaux button:active { transform: translateY(1vmin); box-shadow: none; }
 
 /* le bouton maison reste toujours au-dessus des écrans de choix */
 .retour { z-index: 20; }
+
+/* ---------- icônes de vitesse dessinées (façon gravure) */
+.icone { width: 78%; height: 78%; overflow: visible; }
+.icone .sol { stroke: #2b2621; stroke-width: 2; stroke-dasharray: 4 3; }
+.icone .corps, .icone .carapace { fill: #fbf6ea; stroke: #2b2621; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.icone .carapace { fill: #efe2c4; }
+.icone .motif { fill: none; stroke: #2b2621; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icone .oeil { fill: #2b2621; }
+.icone .vitesse-trait { fill: none; stroke: #2b2621; stroke-width: 3; stroke-linecap: round; }
+.icone .flamme { fill: #e8a33d; stroke: #2b2621; stroke-width: 3; stroke-linejoin: round; }
+.icone .flamme-coeur { fill: #fff3cf; }
+.icone .hublot { fill: #9fc4cf; stroke: #2b2621; stroke-width: 2; }
