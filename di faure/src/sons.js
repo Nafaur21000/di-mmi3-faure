@@ -55,6 +55,33 @@ export const SONS = {
   victoire: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) =>
     note(f, i === 5 ? 0.8 : 0.22, { type: 'triangle', volume: 0.16, decalage: i * 0.14 })),
   medaille: () => note(1568, 1.2, { type: 'sine', volume: 0.12 }),
+
+  // ---------- version adulte : plus calme, plus "musée"
+  // nouveau personnage à remettre à l'endroit : deux notes douces
+  nouvelle: () => [392, 523].forEach((f, i) => note(f, 0.5, { type: 'sine', volume: 0.1, decalage: i * 0.18 })),
+  // on approche de la bonne position : un tout petit "tic"
+  proche: () => note(1320, 0.12, { type: 'sine', volume: 0.05 }),
+  // trop vite : deux notes graves qui grincent
+  alerte: () => { note(220, 0.22, { type: 'square', volume: 0.05 }); note(196, 0.3, { type: 'square', volume: 0.05, decalage: 0.15 }) },
+  // il se décroche de la gravure, siffle en tombant, puis "boum" en bas
+  // (calé sur l'animation : 0,35 s de secousse puis ~2 s de chute)
+  decroche: () => {
+    choc(0.3, 80)
+    note(70, 0.35, { type: 'sawtooth', volume: 0.05 })
+    note(1000, 1.9, { type: 'sine', volume: 0.1, glisse: 120, decalage: 0.35 })
+    setTimeout(() => choc(0.45, 45), 2200)
+  },
+  // personnage trouvé : une cloche
+  revele: () => cloche(523, 0.14),
+  // moment final : les trois mondes ensemble, un accord de cloches
+  finale: () => [392, 494, 587, 784].forEach((f, i) => cloche(f, 0.1, i * 0.25)),
+}
+
+// cloche : plusieurs sinus qui s'éteignent lentement (sonne comme du métal)
+function cloche(freq, volume = 0.12, decalage = 0) {
+  note(freq, 2.5, { volume, decalage })
+  note(freq * 2.76, 1.2, { volume: volume * 0.4, decalage })
+  note(freq * 5.4, 0.6, { volume: volume * 0.2, decalage })
 }
 
 // Grondement de pierre pendant que la pièce tourne (volume = vitesse de la roue)
